@@ -1,6 +1,6 @@
 # Abbey — Portfolio
 
-Marine Engineer | Front-End Developer | Maritime Data Analyst.
+Marine Engineer | Front-End Developer | Data Analyst.
 
 Static portfolio site, hosted with GitHub Pages. No build step: `index.html` is the whole site.
 
