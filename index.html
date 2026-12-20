@@ -186,6 +186,9 @@ section{padding:72px 0 6px}
 .case dd strong{color:var(--ink)}
 .case .go{margin-top:16px;font-weight:600}
 .case .go a{display:inline-flex;align-items:center;min-height:44px}
+.case figure{margin:18px 0 0;max-width:38rem}
+.case figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rule)}
+.case figcaption{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint);margin-top:8px}
 @media(max-width:640px){.case{grid-template-columns:1fr;gap:8px}.case dl{grid-template-columns:1fr;gap:2px}
   .case dt{margin-top:10px}}
 
@@ -299,7 +302,7 @@ footer{padding:76px 0 60px}
       <p class="lede">I trained as a marine engineer, spent five years around engines and vessel management at Apapa, then moved into front-end development. Now I put the two together: <strong>simple software and honest data for the people who run ships and ports</strong> — most recently a study built on real emissions records for 13,806 ships on EEA voyages and port-activity data for 29 Nigerian ports.</p>
       <aside class="margin-note">
         <span class="mono">At the moment</span>
-        Open to remote front-end and data analysis work, freelance projects, research roles and internships — and preparing for further study in naval architecture and ocean engineering. My flagship project, the Voyage Fuel &amp; Emissions Log, now runs on real public data — see §4.
+        Open to remote front-end and data analysis work, freelance projects and research roles. My newest project, Nigerian Ports: Visible Traffic, Invisible Emissions, is published on GitHub with its scripts and tables — see §4.
         <br><br><a href="https://github.com/AbbeyCoder" target="_blank" rel="noopener">github.com/AbbeyCoder ↗</a>
       </aside>
     </div>
@@ -340,7 +343,7 @@ footer{padding:76px 0 60px}
       <div class="body">
         <p>At FUPRE I studied marine engineering. After graduating in 2016 I went to the Nigerian Ports Authority at Apapa as an Engineer Cadet, and stayed from 2017 to 2022. The work was practical: repairs, maintenance and overhauls of the main engine, pumps and generators on board, regular watch-keeping, and the daily round of main engine and auxiliary systems. My supervisor, Prince Oshobhaseva Iyasele, Assistant Head of Vessel Management, has put that in writing for me.</p>
         <p>Watch-keeping teaches you something no classroom does: how much of running a vessel is information — temperatures, pressures, fuel figures, times — written down by hand, passed along, and sometimes lost. I kept thinking the people doing that work deserved better tools than paper and memory.</p>
-        <p>So I learned to build the tools. For more than three years I have worked as a front-end developer, for companies and as a freelancer. I have also worked in a data-analysis role, and I still take courses in data and web design. The plan now is to join the three strands properly: postgraduate study in naval architecture and ocean engineering, and software that helps shipping waste less fuel and make fewer mistakes.</p>
+        <p>So I learned to build the tools. For more than three years I have worked as a front-end developer, for companies and as a freelancer. I have also worked in a data-analysis role, and I still take courses in data and web design. The work now joins the three strands properly: marine engineering, front-end development and data analysis, building software and studies that help shipping waste less fuel and make fewer mistakes.</p>
       </div>
       <aside>
         <p class="pull">&ldquo;How much of running a vessel is information — written down by hand, passed along, and sometimes lost.&rdquo;
@@ -422,7 +425,7 @@ footer{padding:76px 0 60px}
       <div class="when"><b>22 Jan 2016</b>FUPRE, Effurun</div>
       <div>
         <h3>B.Eng Marine Engineering</h3>
-        <p>Bachelor of Engineering in Marine Engineering, <strong>Second Class Honours (Upper Division)</strong>, from the Federal University of Petroleum Resources, Effurun. This is the academic base for the further study and research I am preparing for.</p>
+        <p>Bachelor of Engineering in Marine Engineering, <strong>Second Class Honours (Upper Division)</strong>, from the Federal University of Petroleum Resources, Effurun. This is the academic base for the maritime data work on this page.</p>
       </div>
       <div class="kind quiet">Education</div>
     </article>
@@ -503,6 +506,32 @@ footer{padding:76px 0 60px}
     <article class="case">
       <span class="no">ii.</span>
       <div>
+        <h3>Nigerian Ports: Visible Traffic, Invisible Emissions</h3>
+        <p class="status-line">Published December 2026 · real public data · Python</p>
+        <dl>
+          <dt>The question</dt><dd>Nigeria can count its ships. Can it count their emissions? I measured how port traffic spread across 29 Nigerian ports and terminals from 2019 to 2025, and named the emissions data Nigeria does not yet publish.</dd>
+          <dt>Real data</dt><dd><strong>IMF PortWatch</strong> monthly port activity, 29 ports and terminals over 84 months. Sources: Kpler; UN Global Platform; IMF PortWatch. Port calls measure arrivals, not cargo tonnes or emissions, and the project says so plainly.</dd>
+          <dt>What I found</dt><dd>The country got busier, <strong>4,526 recorded port calls in 2025 against 4,380 in 2019</strong>, but Lagos took a smaller slice: <strong>43.2% of calls in 2025, down from 50.9% in 2019</strong>. Lagos and Lekki together fell from 51.9% to 49.0%, and Onne gained 199 calls, so this is a real spread, not only ships moving to the new deep port nearby. Tankers fell from 54.0% of calls to 45.1% as container traffic grew from 20.1% to 25.1%.</dd>
+          <dt>KPI insights</dt><dd>
+            <strong>Concentration:</strong> Lagos share down 7.7 percentage points in six years while total calls rose — growth is spreading, not shrinking.<br>
+            <strong>Trend:</strong> Lagos share falls about <strong>1.23 percentage points a year</strong>, honest range 0.89 to 1.58, surviving six uncertainty checks.<br>
+            <strong>Not a Lekki story alone:</strong> Lagos was already falling before Lekki opened to commercial operations in April 2023, so the project does not claim Lekki caused the fall.<br>
+            <strong>Flagged openly:</strong> one offshore terminal jumped by 251 calls, which may be better satellite detection rather than real growth. The result still points down with that terminal removed.
+          </dd>
+          <dt>Tools</dt><dd>Python with pandas, NumPy, SciPy and Matplotlib; Excel for checking. Every table is a CSV anyone can open, and both analysis scripts are in the repository.</dd>
+          <dt>Status</dt><dd><strong>Published on GitHub.</strong> Scripts, tables, figures, source manifest and limits are public, so the result can be checked and rerun.</dd>
+        </dl>
+        <figure>
+          <img src="https://raw.githubusercontent.com/AbbeyCoder/nigerian-ports-visible-traffic/main/figures/fig1_concentration.png" alt="Line chart, 2019 to 2025. Total Nigerian port calls rise to 4,526 while the Lagos share falls from 50.9% to 43.2% and the tanker share falls from 54.0% to 45.1%." loading="lazy">
+          <figcaption>Figure 1 from the project: total calls rise, Lagos share and tanker share fall, 2019 to 2025.</figcaption>
+        </figure>
+        <p class="go"><a href="https://github.com/AbbeyCoder/nigerian-ports-visible-traffic" target="_blank" rel="noopener">Repository ↗</a> &nbsp;·&nbsp; <a href="https://abbeycoder.github.io/voyage-fuel-emissions-log/" target="_blank" rel="noopener">Companion project ↗</a></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <span class="no">iii.</span>
+      <div>
         <h3>Little Lemon Restaurant Website</h3>
         <p class="status-line">Website I built · React · live demo</p>
         <dl>
@@ -515,7 +544,7 @@ footer{padding:76px 0 60px}
     </article>
 
     <article class="case">
-      <span class="no">iii.</span>
+      <span class="no">iv.</span>
       <div>
         <h3>This portfolio</h3>
         <p class="status-line">Real project · this page</p>
@@ -528,7 +557,7 @@ footer{padding:76px 0 60px}
     </article>
 
     <article class="case">
-      <span class="no">iv.</span>
+      <span class="no">v.</span>
       <div>
         <h3>Apapa Marine Works — sample website</h3>
         <p class="status-line">Sample website · fictional business · live demo</p>
@@ -541,7 +570,7 @@ footer{padding:76px 0 60px}
     </article>
 
     <article class="case">
-      <span class="no">v.</span>
+      <span class="no">vi.</span>
       <div>
         <h3>Sahara Gate Haulage — sample website</h3>
         <p class="status-line">Sample website · fictional business · live demo</p>
@@ -554,7 +583,7 @@ footer{padding:76px 0 60px}
     </article>
 
     <article class="case">
-      <span class="no">vi.</span>
+      <span class="no">vii.</span>
       <div>
         <h3>Harbour &amp; Sons Supplies — sample product catalogue</h3>
         <p class="status-line">Sample website · fictional business · live demo</p>
@@ -567,13 +596,13 @@ footer{padding:76px 0 60px}
     </article>
 
     <article class="case">
-      <span class="no">vii.</span>
+      <span class="no">viii.</span>
       <div>
-        <h3>Port Traffic &amp; Voyage-Delay Analysis</h3>
+        <h3>Voyage-Delay Analysis</h3>
         <p class="status-line quiet">Planned next · not yet built</p>
         <dl>
           <dt>The problem</dt><dd>Voyages lose time waiting, berthing and turning around. Without records, every delay is an argument; with them, it is a number that can be reduced.</dd>
-          <dt>The plan</dt><dd>Analyse where the time goes and present it plainly, the same plain way as the Voyage Fuel &amp; Emissions Log findings above.</dd>
+          <dt>The plan</dt><dd>Build on the published Nigerian Ports traffic analysis: measure where voyage time goes, waiting against berthing against turnaround, and present it plainly.</dd>
           <dt>Status</dt><dd><strong>A plan, not a result.</strong> Listed here so the direction is clear.</dd>
         </dl>
       </div>
@@ -685,14 +714,14 @@ footer{padding:76px 0 60px}
     <div class="cert">
       <span class="date">8 Dec 2026</span>
       <div><h3>NIMENA — Corporate Member (MNIMENA)</h3>
-      <p>Corporate Member of the Nigerian Institution of Marine Engineers and Naval Architects, approved effective 8 December 2026. Membership paid; certificate pending. This is the professional body for exactly the field I want to study.</p></div>
+      <p>Corporate Member of the Nigerian Institution of Marine Engineers and Naval Architects, approved effective 8 December 2026. Membership paid; certificate pending. This is the professional body for the field I work in.</p></div>
       <span class="issuer">NIMENA<br>certificate pending</span>
     </div>
     <div class="cert">
       <span class="date">2026–2027</span>
       <div><h3>Nigerian Society of Engineers — Graduate Member</h3>
-      <p>Graduate member, Offa Branch, for 2026–2027.</p></div>
-      <span class="issuer">NSE · Offa Branch</span>
+      <p>Graduate member for 2026–2027.</p></div>
+      <span class="issuer">NSE</span>
     </div>
     <div class="cert">
       <span class="date">24 Jun 2026</span>
@@ -726,15 +755,15 @@ footer{padding:76px 0 60px}
   <section id="next">
     <div class="sec-head"><span class="no">§ 6 — Next</span>
       <div><h2>What I am looking for <em>next</em></h2>
-      <p class="sub">Open to remote work and collaboration, and preparing for further study. The record above is what I bring; this is where I want to take it.</p></div>
+      <p class="sub">Open to remote work and collaboration. The record above is what I bring; this is where I want to take it.</p></div>
     </div>
 
     <div class="letter">
       <div class="body">
         <p>Ships are changing: cleaner fuels, more sensors, tighter emissions rules. I want to work on that change from both sides — the engineering and the information. My interests sit where the strands of this page meet: <strong>naval architecture and ocean engineering, sustainable shipping, maritime data, and digital tools for vessel operations</strong>.</p>
         <p>That makes me useful in a few kinds of team: a shipping or port organisation that needs its numbers made readable; a software team building for maritime users who cannot afford confusing screens; a research group working on fuel, emissions or vessel performance; or a client who needs a clear, honest front end built by someone who knows the domain.</p>
-        <p>I am open to <strong>remote front-end and data analysis work, freelance projects, internships and research roles</strong>, and I am preparing for <strong>postgraduate study in naval architecture and ocean engineering</strong> to deepen the engineering behind the tools. Wherever that leads, the aim stays the same: vessels and ports that waste less, run safer, and make better use of the people who run them.</p>
-        <p class="sign">— Abbey</p>
+        <p>I am open to <strong>remote front-end and data analysis work, freelance projects and research roles</strong>. The aim stays the same: vessels and ports that waste less, run safer, and make better use of the people who run them.</p>
+        <p class="sign">— Abiodun Bambe</p>
       </div>
 
       <div class="check">
@@ -747,7 +776,7 @@ footer{padding:76px 0 60px}
           <tr><td><b>Maritime competence</b><span>STCW, ISPS and tanker certificates on file; NIMENA Corporate Membership (MNIMENA) approved 8 Dec 2026, certificate pending</span></td><td class="st">Documented</td></tr>
           <tr><td><b>Academic documents</b><span>B.Eng Marine Engineering, Second Class Honours (Upper Division), FUPRE, 22 Jan 2016; transcript being prepared to official requirements</span></td><td class="st wait">Preparing</td></tr>
           <tr><td><b>One consistent story</b><span>CV, GitHub, LinkedIn and this page using the same titles and dates</span></td><td class="st">Aligning</td></tr>
-          <tr><td><b>Portfolio proof</b><span>Capstone on GitHub; flagship Voyage Fuel &amp; Emissions Log built on real EMSA and IMF PortWatch data, published with live demo</span></td><td class="st">Published</td></tr>
+          <tr><td><b>Portfolio proof</b><span>Nigerian Ports analysis and flagship Voyage Fuel &amp; Emissions Log on GitHub, built on real IMF PortWatch and EMSA data, with scripts, tables and live demo</span></td><td class="st">Published</td></tr>
         </table>
       </div>
     </div>
